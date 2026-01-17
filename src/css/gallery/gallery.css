@@ -1,0 +1,28 @@
+.gallery {
+}
+
+.gallery__content {
+    display: grid;
+
+    grid-template-columns:repeat(3, 1fr);
+
+    grid-template-areas:repeat(3, auto);
+    gap:5px;
+}
+
+
+@media (max-width:1120px){
+    .gallery__content {
+        /* 
+            Почему-то в этом свойстве какая-то ошибка. 
+            Вечно путаюсь с этим maxmin...  
+        */
+        grid-template-columns:repeat(1, maxmin(270px, min-content)); 
+        width: fit-content;
+        gap:5px;
+        margin: 0 auto;
+    }
+    .gallery__item {
+        width: 100%;
+    }
+}
